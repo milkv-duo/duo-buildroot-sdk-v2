@@ -19,14 +19,15 @@ fi
 echo "BR_DIR: $BR_DIR"
 echo "BR_BOARD: $BR_BOARD"
 
-# genimage command in buildroot host bin
+# genimage and mke2fs commands in buildroot host bin/sbin
 BR_HOST_BIN="${BR_DIR}/output/${BR_BOARD}/host/bin"
+BR_HOST_SBIN="${BR_DIR}/output/${BR_BOARD}/host/sbin"
 if [ ! -d ${BR_HOST_BIN} ]; then
   echo "host/bin not found, check buildroot output dir!"
   exit 1
 fi
 
-export PATH=${BR_HOST_BIN}:${PATH}
+export PATH=${BR_HOST_BIN}:${BR_HOST_SBIN}:${PATH}
 
 output_dir=$1
 echo ${output_dir}
@@ -39,6 +40,8 @@ if [ $? -eq 0 ]; then
     echo "gnimage for ${MV_BOARD} success!"
 else
     echo "gnimage for ${MV_BOARD} failed!"
+    popd
+    exit 1
 fi
 
 popd
